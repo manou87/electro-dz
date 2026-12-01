@@ -572,6 +572,32 @@
       </div>
     </div>
   </div>
+  <div id="edz-news-ticker" class="edz-ticker" role="region" aria-label="أخبار عاجلة" style="display:none;background:#1a0b0e;border-bottom:1px solid rgba(239,68,68,0.45);">
+    <span class="edz-ticker__tag" style="background:#ef4444;color:#fff;">عاجل</span>
+    <div class="edz-ticker__viewport">
+      <div class="edz-ticker__track" id="edz-news-track"></div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      fetch("https://simudz.com/news.json?t=" + Date.now())
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          if(!d || !d.active || !d.items || !d.items.length) return;
+          var bar = document.getElementById("edz-news-ticker");
+          var track = document.getElementById("edz-news-track");
+          if(!bar || !track) return;
+          var html = "";
+          for(var k=0;k<4;k++){
+            d.items.forEach(function(t){
+              html += "<span class=\"edz-ticker__item\" lang=\"ar\" dir=\"rtl\" style=\"color:#fca5a5;font-weight:700;\">" + t.replace(/</g,"&lt;") + "</span><span class=\"edz-ticker__sep\" aria-hidden=\"true\">✦</span>";
+            });
+          }
+          track.innerHTML = html;
+          bar.style.display = "flex";
+        }).catch(function(){});
+    })();
+  </script>
 
   <nav class="nav">
     <a href="index.html" class="brand">
