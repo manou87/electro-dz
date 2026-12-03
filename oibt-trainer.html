@@ -24,7 +24,7 @@
         if (s === "fr" || s === "ar" || s === "en") lang = s;
       } catch (e) {}
       var meter = (location.hash || "").toLowerCase().indexOf("meter") !== -1;
-      location.replace(dir + "oibt-trainer/index.html?embed=1&lang=" + lang + (meter ? "#/meter" : "#/trainer"));
+      location.replace(dir + "oibt-trainer/index.html?lang=" + lang + (meter ? "#/meter" : "#/trainer"));
     })();
   </script>
   <script src="js/theme-electric-neon.js?v=chrome1"></script>
@@ -209,7 +209,7 @@
       function frameSrc() {
         /* Chemin depuis le dossier de la page — évite que
            « oibt-trainer/index.html » soit résolu en oibt-trainer.html. */
-        return childDir() + "oibt-trainer/index.html?embed=1&lang=" + lang + routeHash();
+        return childDir() + "oibt-trainer/index.html?lang=" + lang + routeHash();
       }
 
       var frame = document.getElementById("simFrame");
